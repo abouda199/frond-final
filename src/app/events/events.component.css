@@ -1,0 +1,88 @@
+
+
+
+.actualites-section {
+  padding: 60px 20px;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  background-color: white;
+}
+
+.actualites-header h2 {
+  color: #0b7ca8;
+  font-size: 2rem;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.actualites-header h3 {
+  font-size: 1.5rem;
+  color: #012a4a;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.actualites-header p {
+  color: #8c8c8c;
+  margin-bottom: 40px;
+}
+
+.actualites-cards {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.actualite-card {
+  background: white;
+  width: 300px;
+  text-align: left;
+}
+
+.actualite-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.actualite-card h4 {
+  color: #012a4a;
+  font-size: 1.1rem;
+  margin-top: 15px;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.actualite-card p {
+  font-size: 0.95rem;
+  color: #6c6c6c;
+}
+
+.actualites-btn {
+  margin-top: 30px;
+}
+
+.actualites-btn button {
+  background-color: #004b87;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.actualites-btn button:hover {
+  background-color: #003763;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .actualites-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+}

@@ -1,0 +1,89 @@
+<div class="card mb-4">
+  <div class="card-header">
+    Gestion des événements
+  </div>
+  <div class="card-body d-flex justify-content-between">
+    <button class="btn btn-success" (click)="openModal('add')">Ajouter un événement</button>
+    <button class="btn btn-primary" [disabled]="!evenements.length" (click)="openModal('edit', evenements[0])">
+      Modifier le premier événement
+    </button>
+    <button class="btn btn-danger" (click)="evenements.length && supprimerEvenement(evenements[0].idE)">
+      Supprimer le premier événement
+    </button>
+  </div>
+</div>
+
+<h5 class="text-center mb-3">Événements</h5>
+
+<div class="row">
+  <div *ngFor="let evenement of evenements" class="col-md-4 mb-4">
+    <div class="card h-100">
+      <img 
+        [src]="'http://localhost:8081/uploads/images/' + evenement.image" 
+        class="card-img-top" 
+        alt="{{evenement.titre}}" 
+        style="height: 180px; object-fit: cover;"
+      >
+      <div class="card-body">
+        <h5 class="card-title">{{ evenement.titre }}</h5>
+        <p class="card-text">Type : {{ evenement.type }}</p>
+        <p class="card-text">Date : {{ evenement.date | date:'yyyy-MM-dd' }}</p>
+        <p class="card-text">Places : {{ evenement.nbPlaces ?? 'N/A' }}</p>
+        <button class="btn btn-primary btn-sm me-2" (click)="openModal('edit', evenement)">Modifier</button>
+        <button class="btn btn-danger btn-sm" (click)="supprimerEvenement(evenement.idE)">Supprimer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div *ngIf="showModal" class="modal fade show d-block" tabindex="-1" style="background: rgba(0,0,0,0.5);">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">{{ modalTitle }}</h5>
+        <button type="button" class="btn-close" (click)="closeModal()"></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="mb-3">
+          <label for="type" class="form-label">Type</label>
+          <select id="type" class="form-select" [(ngModel)]="currentEvent.type">
+            <option value="EVENEMENT">Événement</option>
+            <option value="COMPETITION">Compétition</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="titre" class="form-label">Titre</label>
+          <input id="titre" type="text" class="form-control" [(ngModel)]="currentEvent.titre" />
+        </div>
+
+        <div class="mb-3">
+          <label for="date" class="form-label">Date</label>
+          <input id="date" type="date" class="form-control" [(ngModel)]="currentEvent.date" />
+        </div>
+
+        <div class="mb-3">
+          <label for="nbPlaces" class="form-label">Nombre de places</label>
+          <input id="nbPlaces" type="number" class="form-control" [(ngModel)]="currentEvent.nbPlaces" />
+        </div>
+
+        <div class="mb-3">
+          <label for="image" class="form-label">Image</label>
+          <input id="image" type="file" class="form-control" (change)="onFileSelected($event)" />
+          <img *ngIf="currentEvent.image" 
+               [src]="'http://localhost:8081/uploads/images/' + currentEvent.image" 
+               class="mt-2 rounded" style="width:100px; height:80px; object-fit:cover;">
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="closeModal()">Annuler</button>
+        <button class="btn btn-primary" (click)="saveEvent()">Enregistrer</button>
+      </div>
+
+    </div>
+  </div>
+</div>

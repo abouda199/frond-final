@@ -1,8 +1,6 @@
 import { Routes } from '@angular/router';
-// Update the path below if your AuthGuard is located elsewhere, e.g. './services/auth.guard'
 import { AuthGuard } from './auth.guard';
 import { ContactComponent } from './contact/contact.component';
-
 import { Age46Component } from './pages/ages/age46/age46.component';
 import { Age710Component } from './pages/ages/age710/age710.component';
 import { Age1113Component } from './pages/ages/age1113/age1113.component';
@@ -12,6 +10,19 @@ import { DescriptionComponent } from './description/description.component';
 import { ClubComponent } from './club/club.component';
 import { LoginComponent } from './login/login.component';
 import { RegisterComponent } from './register/register.component';
+import { EventsComponent } from './events/events.component';
+
+// 🆕 Importation des composants Notifications
+// Notifications components
+// Importation des composants Notifications
+import { AlertsComponent } from './admin/views/notifications/alerts/alerts.component';
+import { BadgesComponent } from './admin/views/notifications/badges/badges.component';
+import { ModalsComponent } from './admin/views/notifications/modals/modals.component';
+import { ToastersComponent } from './admin/views/notifications/toasters/toasters.component';
+
+
+
+
 
 export const routes: Routes = [
   // Page d'accueil accessible sans login
@@ -22,6 +33,7 @@ export const routes: Routes = [
   { path: 'ages/11-13', component: Age1113Component },
   { path: 'ages/13-15', component: Age1315Component },
   { path: 'ages/16-18', component: Age1618Component },
+
   { path: 'contact', component: ContactComponent },
   { path: 'club', component: ClubComponent },
 
@@ -31,20 +43,40 @@ export const routes: Routes = [
   { path: 'forgot-password', loadComponent: () => import('./forgot-password/forgot-password.component').then(m => m.ForgotPasswordComponent) },
   { path: 'reset-password', loadComponent: () => import('./reset-password/reset-password.component').then(m => m.ResetPasswordComponent) },
 
-  // Routes protégées par AuthGuard
+  // 🆕 Notifications (Alerts, Badges, Modals, Toasters)
+// 🆕 Notifications (Alerts, Badges, Modals, Toasters)
+{
+  path: 'notifications',
+  children: [
+    { path: 'alerts', component: AlertsComponent },
+    { path: 'badges', component: BadgesComponent },
+    { path: 'modals', component: ModalsComponent },
+    { path: 'toasters', component: ToastersComponent }
+  ],  // virgule ici après children (optionnel, mais ok)
+},  // <----- virgule obligatoire pour séparer cet objet du suivant dans le tableau
+
+
+  // Routes protégées
   { path: 'account', loadComponent: () => import('./account/account.component').then(m => m.AccountComponent), canActivate: [AuthGuard] },
   { path: 'history', loadComponent: () => import('./history/history.component').then(m => m.HistoryComponent), canActivate: [AuthGuard] },
-
   {
-  path: 'parent',
-  loadComponent: () =>
-    import('./parent/parent.component').then(m => m.ParentComponent), 
-  canActivate: [AuthGuard], 
-  data: { animation: 'ParentPage' }
-},
+    path: 'parent',
+    loadComponent: () =>
+      import('./parent/parent.component').then(m => m.ParentComponent),
+    canActivate: [AuthGuard],
+    data: { animation: 'ParentPage' }
+  },
   { path: 'child/:id', loadComponent: () => import('./child/child.component').then(m => m.ChildComponent), canActivate: [AuthGuard] },
 
-  // Redirection par défaut vers home
+  { path: 'events', component: EventsComponent },
+
+  {
+    path: 'admin',
+    loadChildren: () => import('./admin/admin.module').then(m => m.AdminModule)
+  },
+
+
+  // Redirection par défaut
   { path: '', redirectTo: 'home', pathMatch: 'full' },
   { path: '**', redirectTo: 'home' }
 ];

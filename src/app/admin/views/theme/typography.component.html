@@ -1,0 +1,26 @@
+<!-- colors.component.html -->
+
+<div class="card mb-4">
+  <div class="card-header">
+    Gestion des actualites
+  </div>
+  <div class="card-body d-flex justify-content-between">
+    <button class="btn btn-success">Ajouter une  actualiter</button>
+    <button class="btn btn-primary">Modifier une actualiter</button>
+    <button class="btn btn-danger">Supprimer un actualiter</button>
+  </div>
+</div>
+
+<h5 class="text-center mb-3">Événements passés</h5>
+
+<div class="row">
+  <div *ngFor="let evenement of evenements" class="col-md-4 mb-4">
+    <div class="card h-100">
+      <img [src]="evenement.image" class="card-img-top" alt="{{evenement.titre}}" style="height: 180px; object-fit: cover;">
+      <div class="card-body">
+        <h5 class="card-title">{{ evenement.titre }}</h5>
+        <p class="card-text">{{ evenement.description }}</p>
+      </div>
+    </div>
+  </div>
+</div>

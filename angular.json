@@ -23,6 +23,7 @@
             "assets": [
               "src/favicon.ico",
               "src/assets",
+              
               {
                 "glob": "**/*",
                 "input": "src/assets/carousel",
@@ -35,8 +36,11 @@
               }
             ],
             "styles": [
-              "node_modules/bootstrap/dist/css/bootstrap.min.css",
-              "src/styles.css"
+        "node_modules/bootstrap/dist/css/bootstrap.min.css",
+          "node_modules/@coreui/icons/css/all.min.css",
+
+  "src/assets/scss/styles.scss", 
+  "src/styles.css"
             ],
             "scripts": []
           },
@@ -117,5 +121,33 @@
   "defaultProject": "mon-site",
   "cli": {
     "analytics": false
+  },
+  "schematics": {
+    "@schematics/angular:component": {
+      "type": "component"
+    },
+    "@schematics/angular:directive": {
+      "type": "directive"
+    },
+    "@schematics/angular:service": {
+      "type": "service"
+    },
+    "@schematics/angular:guard": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:interceptor": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:module": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:pipe": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:resolver": {
+      "typeSeparator": "."
+    }
   }
+  
 }
+

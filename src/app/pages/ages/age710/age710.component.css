@@ -2,7 +2,7 @@
 .hero-section {
   position: relative;
   height: 100vh;
-  background-image: url('/assets/images/aq.jpg');
+  background-image: url('/assets/images/x.png');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -50,7 +50,7 @@
   left: 50%;
   transform: translate(-50%, -50%);
   text-align: center;
-  color: #004d40;
+  color: #8B0000;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   padding: 0 20px;
 }
@@ -623,4 +623,49 @@ body, html {
 .description p {
   font-size: 0.95rem;
   color: #4b5563;
+}
+.certify-simple {
+  margin: 2rem 0;
+  /* center horizontal and vertical alignment, wrap on small screens */
+}
+
+.certify-text {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #111;
+  white-space: nowrap;
+}
+
+.certified-stamp {
+  max-width: 300px;
+  height: auto;
+}
+
+.robot-large {
+  max-width: 250px;  /* plus grand */
+  height: auto;
+  /* tu peux ajouter une légère animation si tu veux */
+  transition: transform 0.3s ease;
+}
+
+.robot-large {
+  max-width: 40000px;  /* Augmenté depuis 250px */
+  height: auto;
+  border-radius: 20px; /* coins arrondis */
+ 
+  animation: float 3s ease-in-out infinite;
+  transition: transform 0.3s ease;
+}
+
+.robot-large:hover {
+  transform: scale(1.05);
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
 }
